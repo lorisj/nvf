@@ -241,7 +241,8 @@ in {
                 end
 
                 -- Get the name of the LSP server active in the current buffer
-                local clients = vim.lsp.get_active_clients()
+                local bufnr = vim.api.nvim_get_current_buf()
+                local clients = vim.lsp.get_clients({bufnr = bufnr})
                 local msg = 'No Active Lsp'
 
                 -- if no lsp client is attached then return the msg
